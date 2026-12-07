@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>屐憶南屯｜老街文化探索 V5</title>
+<style>
+*{box-sizing:border-box}
+:root{
+  --bg:#f5efdf;
+  --paper:#fffaf0;
+  --paper2:#f0e6d3;
+  --deep:#254c45;
+  --deep2:#18362f;
+  --accent:#a64336;
+  --gold:#b88d53;
+  --ink:#302c27;
+  --muted:#796a55;
+  --line:#c8bda5;
+  --shadow:0 20px 50px rgba(66,44,16,.08);
+}
+html{scroll-behavior:smooth}
+body{
+  margin:0;color:var(--deep);font-family:'Noto Serif TC','Microsoft JhengHei',serif;background:var(--bg);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.06' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+button{font:inherit;cursor:pointer}
+header{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:20px;
+  padding:18px 6%;border-bottom:1px solid #b88d5370;background:rgba(245,239,223,.94);backdrop-filter:blur(8px);flex-wrap:wrap
+}
+.brand{font-size:22px;font-weight:bold;letter-spacing:.15em}
+.brand small{display:block;font:10px sans-serif;letter-spacing:.3em;margin-top:5px}
+nav{display:flex;gap:24px;flex-wrap:wrap}
+nav a{font-size:14px;padding:8px 0;position:relative}
+nav a:after{content:'';position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--accent);transition:.35s}
+nav a:hover:after,nav a.active:after{width:100%}
+nav a.active{color:var(--accent)}
+main{overflow:hidden}
+.page{display:none;min-height:65vh}
+.page.active{display:block;animation:appear .55s ease}
+@keyframes appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.hero{
+  min-height:620px;position:relative;overflow:hidden;background:var(--deep);color:var(--paper);
+  display:flex;align-items:center;padding:85px 8% 130px;isolation:isolate
+}
+.hero:before{content:'';position:absolute;inset:0;background:
+  linear-gradient(96deg,#18362ff3 0%,#254c45b5 52%,#254c4518 100%),
+  url('images/hero.jpg') center/cover;z-index:-2;transform:scale(1.03);animation:slowZoom 18s ease-in-out infinite alternate}
+@keyframes slowZoom{from{transform:scale(1.02)}to{transform:scale(1.08)}}
+.hero:after{content:'';position:absolute;bottom:-1px;left:0;width:100%;height:92px;background:var(--bg);clip-path:polygon(0 75%,8% 45%,19% 35%,32% 58%,44% 78%,58% 86%,73% 46%,84% 35%,100% 0,100% 100%,0 100%);z-index:-1}
+.hero .petals{position:absolute;inset:0;pointer-events:none;opacity:.52}
+.hero .petals span{position:absolute;width:11px;height:11px;background:radial-gradient(circle at 35% 35%,#fff6 0 20%,#e6c9b6 30%,#cc8f7a 70%,transparent 72%);border-radius:55% 45% 55% 45%;animation:drift linear infinite}
+@keyframes drift{from{transform:translateY(-10vh) rotate(0deg)}to{transform:translateY(110vh) translateX(50px) rotate(360deg)}}
+.heroText{max-width:700px;position:relative;z-index:2}
+.eyebrow{font:11px sans-serif;letter-spacing:.26em;color:var(--gold);font-weight:bold}
+h1{font-size:clamp(44px,7vw,88px);letter-spacing:.12em;line-height:1.23;margin:20px 0}
+h2{font-size:clamp(28px,4vw,46px);letter-spacing:.11em;margin:12px 0}
+h3{margin:8px 0;font-size:24px}
+p{line-height:1.9}
+.wrap{max-width:1240px;margin:auto;padding:62px 6%}
+.primary,.secondary,.pill{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border:1px solid var(--accent);
+  letter-spacing:.08em;transition:.25s
+}
+.primary{background:var(--accent);color:#fffaf0;box-shadow:0 10px 26px rgba(166,67,54,.22)}
+.primary:hover{transform:translateY(-2px)}
+.secondary{background:transparent;color:var(--deep);border-color:var(--gold)}
+.secondary:hover{transform:translateY(-2px);background:#fff5ec}
+.pill{padding:5px 11px;border-radius:999px;background:#f7ecdb;border-color:#dcc39a;font-size:12px;color:var(--muted)}
+.ornament{height:12px;background:repeating-linear-gradient(135deg,#b88d5355 0 1px,transparent 1px 9px);border-block:1px solid #b88d5355;margin:18px 0 22px}
+.lead{display:grid;grid-template-columns:1fr 1.25fr;gap:60px;align-items:center}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:34px}
+.tile{
+  padding:30px;background:linear-gradient(180deg,#fffaf0,#f7f1e3);border:1px solid var(--line);position:relative;transition:.28s;box-shadow:var(--shadow);overflow:hidden
+}
+.tile:before{content:'';position:absolute;top:0;left:0;width:100%;height:4px;background:linear-gradient(90deg,var(--gold),transparent)}
+.tile:hover{transform:translateY(-6px) rotate(-.35deg);border-color:var(--accent)}
+.tile .big{font-size:58px;color:var(--accent)}
+.storyRibbon{position:absolute;right:-18px;top:16px;background:var(--deep);color:#fff;padding:7px 18px;font-size:12px;letter-spacing:.18em;transform:rotate(12deg);box-shadow:0 10px 25px rgba(0,0,0,.08)}
+.homeSplit{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:36px}
+.calligraph{background:var(--paper);padding:30px 28px;border-left:4px solid var(--gold);position:relative;box-shadow:var(--shadow)}
+.calligraph:after{content:'南屯';position:absolute;right:18px;top:0;font-size:80px;opacity:.05;writing-mode:vertical-rl}
+.photoStrip{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;align-items:start}
+.photoMain,.photoMini{position:relative;overflow:hidden;background:#d9ccb3;box-shadow:var(--shadow)}
+.photoMain{height:330px;border-radius:140px 0 120px 0 / 50px 0 45px 0}
+.photoMini{height:155px;border-radius:16px}
+.photoMain img,.photoMini img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.photoMain:hover img,.photoMini:hover img{transform:scale(1.08)}
+.photoTag{position:absolute;left:14px;bottom:14px;background:rgba(255,250,240,.88);backdrop-filter:blur(3px);padding:7px 12px;font-size:12px;letter-spacing:.16em;border-left:3px solid var(--accent)}
+.banner{padding:52px 6%;background:var(--deep);color:var(--paper);position:relative;overflow:hidden}
+.banner:after{content:'南屯';position:absolute;right:5%;top:-35px;font-size:170px;opacity:.055;pointer-events:none}
+.banner:before{content:'';position:absolute;inset:auto 0 0 0;height:18px;background:linear-gradient(90deg,transparent,rgba(184,141,83,.65),transparent)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 24px}
+.filters button{padding:8px 20px;background:transparent;color:var(--deep);border:1px solid var(--gold);border-radius:999px;transition:.2s}
+.filters .active,.filters button:hover{background:var(--deep);color:#fff}
+.galleryIntro{display:grid;grid-template-columns:1.25fr .75fr;gap:30px;align-items:start;margin-bottom:24px}
+.galleryBoard{display:grid;grid-template-columns:2fr 1fr;gap:18px}
+.galleryMain,.galleryStack .shot{
+  position:relative;background:var(--paper);padding:10px;box-shadow:var(--shadow);transform-origin:center;overflow:hidden
+}
+.galleryMain{transform:rotate(-1.2deg)}
+.galleryStack{display:grid;gap:16px}
+.galleryStack .shot:nth-child(1){transform:rotate(1.8deg)}
+.galleryStack .shot:nth-child(2){transform:rotate(-2.1deg)}
+.galleryMain img,.galleryStack img{width:100%;height:100%;object-fit:cover;border:1px solid #e2d5bf}
+.galleryMain img{height:360px}
+.galleryStack img{height:172px}
+.galleryNote{font-size:12px;color:var(--muted);margin-top:10px}
+.layout{display:grid;grid-template-columns:1.3fr 1fr;gap:28px;margin-top:10px}
+.mapPanel{position:relative}
+.map{border:1px solid var(--gold);background:#e8e4d0;box-shadow:var(--shadow);overflow:hidden}
+.map iframe{width:100%;height:460px;border:0;display:block}
+.mapbar{padding:15px;background:var(--deep);color:white;display:flex;justify-content:space-between;gap:10px;font-size:13px;flex-wrap:wrap}
+.mapDetailRibbon{position:absolute;left:18px;top:-12px;background:var(--accent);color:#fff;padding:8px 14px;font-size:12px;letter-spacing:.16em;box-shadow:0 10px 20px rgba(166,67,54,.2)}
+.cards{display:grid;gap:16px;max-height:560px;overflow:auto;padding-right:2px}
+.card{
+  position:relative;display:grid;grid-template-columns:72px 1fr;text-align:left;gap:16px;background:linear-gradient(180deg,#fffaf0,#faf5ea);
+  color:var(--deep);border:1px solid var(--line);padding:18px 18px 20px;width:100%;transition:.28s;box-shadow:var(--shadow);overflow:hidden
+}
+.card:before{content:'';position:absolute;right:-48px;top:-36px;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle,rgba(184,141,83,.18),transparent 70%)}
+.card:hover,.card.selected{transform:translateY(-3px);border-color:var(--accent)}
+.card .art{display:grid;place-items:center;font-size:38px;color:var(--accent);background:linear-gradient(180deg,#f3e4ca,#ead7b6);border-radius:28px 0 28px 0;height:72px}
+.card h3{font-size:22px;margin:2px 0 6px}
+.card small{font-size:12px;color:var(--muted)}
+.card .keywords{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.card .keywords span{font-size:11px;padding:3px 8px;border-radius:999px;background:#efe3ce;color:#6b5841;border:1px solid #e0c79a}
+.note,small{font-size:12px;color:var(--muted)}
+.detail{
+  display:grid;grid-template-columns:1.12fr .88fr;gap:28px;margin-top:32px;background:linear-gradient(180deg,#fffaf0,#f8f2e4);padding:34px;border:1px solid var(--gold);
+  box-shadow:var(--shadow);position:relative;overflow:hidden
+}
+.detail:before{content:'';position:absolute;right:-50px;bottom:-50px;width:170px;height:170px;border-radius:50%;border:1px solid rgba(184,141,83,.25)}
+.detailPhoto{position:relative;overflow:hidden;border-radius:28px 0 28px 0;height:320px;background:#d9ccb3}
+.detailPhoto img{width:100%;height:100%;object-fit:cover;transition:transform .9s ease}
+.detailPhoto:hover img{transform:scale(1.08)}
+.detailCaption{position:absolute;left:16px;bottom:14px;background:rgba(255,250,240,.9);padding:7px 10px;border-left:3px solid var(--accent);font-size:12px;letter-spacing:.12em}
+.visualSide{position:relative}
+.stampBurst{position:absolute;inset:18px 10px 10px 10px;display:grid;place-items:center;pointer-events:none;opacity:0;z-index:5}
+.stampBurst svg{width:min(58vw,240px);filter:drop-shadow(0 22px 20px rgba(48,44,39,.18))}
+.stampBurst.show{animation:stampDrop .9s cubic-bezier(.2,.7,.1,1) forwards}
+@keyframes stampDrop{0%{opacity:0;transform:translateY(-90px) scale(1.85) rotate(-18deg)}30%{opacity:1}55%{opacity:1;transform:translateY(0) scale(1) rotate(-10deg)}72%{opacity:1;transform:translateY(8px) scale(1.04) rotate(-8deg)}100%{opacity:0;transform:translateY(0) scale(1) rotate(-8deg)}}
+.infoPanel .titleRow{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.stampTag{display:inline-flex;align-items:center;gap:7px;font-size:12px;letter-spacing:.18em;color:var(--accent);border:1px dashed var(--accent);padding:6px 10px;transform:rotate(-4deg);background:#fff7ef}
+.keywordCloud{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.keywordCloud span{padding:6px 10px;background:#f4e6d0;border:1px solid #e3c59a;border-radius:999px;font-size:12px;color:#6d583f;animation:floaty 3s ease-in-out infinite}
+.keywordCloud span:nth-child(2){animation-delay:.4s}.keywordCloud span:nth-child(3){animation-delay:.8s}.keywordCloud span:nth-child(4){animation-delay:1.2s}
+@keyframes floaty{50%{transform:translateY(-4px)}}
+.task{background:linear-gradient(180deg,#efe8d5,#e7dcc2);padding:24px;border-left:3px solid var(--gold);position:relative}
+.task:after{content:'探索';position:absolute;right:10px;top:-10px;font-size:54px;opacity:.07;writing-mode:vertical-rl}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.storygrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:10px}
+.storycard{
+  position:relative;background:linear-gradient(180deg,#fffaf0,#f7f0e0);padding:0;border:1px solid var(--line);display:flex;flex-direction:column;box-shadow:var(--shadow);overflow:hidden;transition:.3s
+}
+.storycard:hover{transform:translateY(-5px)}
+.storyTop{position:relative;height:190px;overflow:hidden}
+.storyTop img{width:100%;height:100%;object-fit:cover;transition:transform .9s ease}
+.storycard:hover .storyTop img{transform:scale(1.07)}
+.storyTop .floatingSeal{position:absolute;right:14px;bottom:-16px;background:var(--paper);width:62px;height:62px;border-radius:50%;display:grid;place-items:center;border:2px dashed var(--accent);color:var(--accent);font-size:12px;transform:rotate(10deg);box-shadow:0 10px 20px rgba(0,0,0,.08)}
+.storyBody{padding:24px}
+.storyBadge{display:inline-block;font-size:11px;letter-spacing:.18em;color:#fff;background:var(--deep);padding:6px 10px;margin-bottom:12px}
+.storyKeywords{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 16px}
+.storyKeywords span{font-size:11px;padding:4px 8px;background:#efe1cb;border-radius:999px;color:#6c5641;border:1px solid #e3c59a}
+.passportIntro{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center}
+.progress{max-width:460px}
+.track{height:7px;background:#ddd2b9;margin:12px 0 0;border-radius:999px;overflow:hidden}.track i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#d87d57);transition:width .35s}
+.passport{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin:30px 0}
+.stampcell{text-align:center;background:#fffaf080;border:1px solid var(--line);padding:20px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.stampcell:before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 85% 16%,rgba(184,141,83,.12),transparent 25%)}
+.stampcell svg{width:100%;max-width:165px;display:block;margin:auto;overflow:visible}
+.stampcell.done svg{transform:rotate(-9deg);animation:ink .4s ease-out}
+@keyframes ink{from{transform:scale(1.28) rotate(-9deg);opacity:.2}to{transform:scale(1) rotate(-9deg);opacity:1}}
+.sources a{display:block;padding:12px 0;border-bottom:1px solid var(--line)}
+footer{background:var(--deep);color:var(--paper);padding:30px 6%;font-size:13px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease, transform .8s ease}
+.reveal.visible{opacity:1;transform:none}
+@media(max-width:980px){
+  .galleryIntro,.layout,.detail,.lead,.homeSplit,.passportIntro{grid-template-columns:1fr}
+  .storygrid,.features,.passport{grid-template-columns:repeat(2,1fr)}
+  .photoStrip,.galleryBoard{grid-template-columns:1fr}
+  .hero{min-height:520px;padding:70px 7% 105px}
+}
+@media(max-width:580px){
+  nav{gap:12px}.wrap{padding:38px 5%}.storygrid,.features,.passport{grid-template-columns:1fr}.galleryMain img,.galleryStack img,.detailPhoto{height:220px}.map iframe{height:360px}
+}
+img.missing{object-fit:contain!important;background:#e9dfca;color:#796a55;font-size:15px;padding:20px} @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+
+/* V5 — responsive layout and typography */
+html{-webkit-text-size-adjust:100%;scroll-padding-top:110px}
+body{font-size:16px;line-height:1.65;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.35;word-break:normal;overflow-wrap:break-word;text-wrap:balance}
+p{margin:12px 0 20px;line-height:1.85;text-align:start}
+small,.note{line-height:1.65} .eyebrow{line-height:1.6}
+.wrap,.banner,.heroText,.infoPanel,.visualSide,.storyBody,.mapPanel,.cards,.card>div,.galleryIntro>div,.lead>div,.photoStrip>div{min-width:0}
+.wrap{width:100%;padding-inline:clamp(20px,5vw,68px)}
+.banner{padding-inline:max(5vw,calc((100% - 1104px)/2))}
+.hero{padding-inline:max(5vw,calc((100% - 1104px)/2))}
+.hero:before{background:linear-gradient(96deg,rgba(24,54,47,.85) 0%,rgba(37,76,69,.55) 52%,rgba(37,76,69,.15) 100%),url('./images/hero.jpg') center/cover no-repeat}
+.hero .secondary{color:var(--paper);background:#18362f55}
+.hero .secondary:hover{background:#18362fbb}
+.actions{align-items:center}.primary,.secondary{min-height:44px;text-align:center;line-height:1.45;white-space:normal}
+.storygrid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+.storyBody{display:flex;flex-direction:column;align-items:flex-start;flex:1;text-align:left}
+.storyBody h3{min-height:1.4em}.storyBody b{line-height:1.5}.storyBody p{flex:1;width:100%}.storyBody .secondary{margin-top:auto;align-self:stretch}
+.storyKeywords{align-items:flex-start}.storyTop .floatingSeal{bottom:10px}
+.detail{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);align-items:start;padding:clamp(20px,3vw,34px);scroll-margin-top:120px}
+.infoPanel .titleRow{display:block}.stampTag{max-width:100%;margin:12px 0 4px;transform:rotate(-2deg);line-height:1.6;letter-spacing:.08em}
+.task{padding:24px;display:flex;flex-direction:column;align-items:flex-start}.task>a{display:inline-flex;min-height:44px;align-items:center;margin-top:6px}.task .primary{max-width:100%}
+.cards{align-content:start}.card{grid-template-columns:64px minmax(0,1fr);align-items:start;box-shadow:none}.card .art{width:64px;height:64px}.card h3{line-height:1.4;text-wrap:initial}
+.stampcell{display:flex;flex-direction:column;align-items:center}.stampcell p{margin:12px 0 4px;text-align:center}.stampcell small{margin-bottom:8px}.stampcell a{margin-top:auto;min-height:44px;display:grid;place-items:center}
+.menuToggle{display:none}.filters button{min-height:44px}.stampBurst{inset:auto 0 12px;min-height:240px}.stampBurst svg{max-width:75%}
+@media(max-width:980px){.detail,.layout,.lead,.homeSplit,.galleryIntro,.passportIntro{grid-template-columns:minmax(0,1fr)}.storygrid,.features,.passport{grid-template-columns:repeat(2,minmax(0,1fr))}.galleryBoard{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}.galleryMain img{height:330px}.galleryStack img{height:155px}.cards{max-height:360px}.detailPhoto{height:clamp(240px,48vw,420px)}}
+@media(max-width:680px){
+ html{scroll-padding-top:85px}header{padding:12px 18px;gap:0;align-items:center}.brand{font-size:19px;letter-spacing:.08em}.brand small{font-size:8px;letter-spacing:.15em}.menuToggle{display:inline-flex;min-height:44px;align-items:center;justify-content:center;gap:7px;padding:8px 12px;background:transparent;border:1px solid var(--gold);color:var(--deep);font-size:14px}nav{display:none;flex-basis:100%;padding-top:10px;gap:0}header.menu-open nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}nav a{padding:12px 8px;min-height:44px;border-bottom:1px solid #b88d5340}
+ .wrap{padding:36px 18px}.banner{padding:32px 18px}.banner:after{font-size:110px;top:0}.hero{min-height:480px;min-height: min(650px,76svh);padding:48px 22px 95px}.hero:before{background-position: center,60% center;background-image:linear-gradient(96deg,#18362fd9,#254c4588),url('./images/hero.jpg')}.hero:after{height:48px}.heroText{width:100%}h1{font-size:clamp(34px,9vw,52px);letter-spacing:.045em}h2{font-size:clamp(26px,6vw,34px);letter-spacing:.055em}h3{font-size:21px}.hero p{font-size:16px}.hero .actions{gap:10px}.hero .actions a{flex:1 1 145px;padding:12px 10px;font-size:14px}
+ .lead,.homeSplit,.layout,.galleryIntro{gap:22px}.features,.storygrid{grid-template-columns:minmax(0,1fr);gap:20px}.photoStrip,.galleryBoard{grid-template-columns:minmax(0,1fr);gap:12px}.galleryStack{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.galleryMain,.galleryStack .shot{transform:none;padding:6px}.galleryMain img{height:clamp(180px,56vw,300px)}.galleryStack img{height:clamp(100px,30vw,180px)}.photoTag{left:8px;bottom:8px;font-size:10px;letter-spacing:0;padding:5px 7px;max-width:calc(100% - 16px)}.photoMain{height:240px}.photoMini{height:160px}.calligraph,.tile{padding:22px}.storyRibbon{font-size:9px;top:10px;right:-12px}.storyTop{height:clamp(180px,55vw,280px)}.storyBody{padding:20px}.map iframe{height:340px}.mapbar{padding:12px;align-items:center}.mapbar a{min-height:44px;display:flex;align-items:center}.mapDetailRibbon{left:10px;font-size:10px}.cards{max-height:330px;gap:10px}.card{padding:12px;gap:12px;grid-template-columns:52px minmax(0,1fr)}.card .art{width:52px;height:52px;font-size:29px}.card h3{font-size:19px}.filters{gap:6px}.filters button{padding:8px 15px}.detail{padding:18px;gap:22px;margin-top:24px;scroll-margin-top:90px}.detailPhoto{height:clamp(190px,56vw,320px)}.task{padding:18px}.task .primary{width:100%;font-size:15px}.infoPanel .actions a{flex:1 1 110px;padding:10px;font-size:14px}.passport{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.stampcell{padding:12px 8px}.stampcell svg{max-width:135px}.stampcell p{font-size:14px}.stampcell small{font-size:11px}.stampcell a{font-size:12px}.passportIntro .actions{gap:8px}.passportIntro .actions>*{flex:1 1 130px;padding:12px 8px;font-size:14px}footer{padding:24px 18px;line-height:1.8}.keywordCloud span{animation:none}
+}
+@media(max-width:350px){.wrap{padding-inline:13px}.hero{padding-inline:16px}.brand{font-size:17px}.menuToggle{padding:8px}.detail{padding:13px}.stampcell{padding:8px 4px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
+
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="#home">屐憶南屯<small>LAM TUN · HERITAGE WALK</small></a>
+  <button class="menuToggle" aria-expanded="false" aria-controls="mainNav" type="button">☰ 選單</button>
+  <nav id="mainNav">
+    <a href="#home">首頁</a>
+    <a href="#explore">老街導覽</a>
+    <a href="#stories">店家故事</a>
+    <a href="#passport">文化護照</a>
+    <a href="#sources">關於企劃</a>
+  </nav>
+</header>
+<main>
+  <section class="page" id="home">
+    <div class="hero">
+      <div class="petals" aria-hidden="true">
+        <span style="left:8%;animation-duration:16s;animation-delay:-3s"></span>
+        <span style="left:16%;animation-duration:18s;animation-delay:-5s"></span>
+        <span style="left:33%;animation-duration:15s;animation-delay:-11s"></span>
+        <span style="left:49%;animation-duration:20s;animation-delay:-7s"></span>
+        <span style="left:68%;animation-duration:17s;animation-delay:-9s"></span>
+        <span style="left:80%;animation-duration:21s;animation-delay:-2s"></span>
+        <span style="left:90%;animation-duration:14s;animation-delay:-6s"></span>
+      </div>
+      <div class="heroText">
+        <div class="eyebrow">TAICHUNG · HERITAGE WALK</div>
+        <h1>一步一聲，<br>走讀南屯。</h1>
+        <p>從犁頭店的農具聲，到百年糕餅的香氣；從萬和宮的香火，到老街市場的日常。沿著街巷，收藏仍在生活裡的地方記憶。</p>
+        <div class="actions"><a class="primary" href="#explore">踏上老街旅程 ↗</a><a class="secondary" href="#stories">閱讀地方故事 ↗</a></div>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="lead reveal">
+        <div>
+          <div class="eyebrow">01 / MEMORY OF LAM TUN</div>
+          <h2>街巷之間，<br>歲月有聲。</h2>
+          <div class="ornament"></div>
+        </div>
+        <div>
+          <p>以「穿木屐躦鯪鯉」為文化起點，從地方信仰、職人技藝到日常飲食，重新認識南屯。讓每一段故事成為下一次造訪的理由。</p>
+          <a href="#stories" class="secondary">閱讀老街故事 ↗</a>
+        </div>
+      </div>
+      <div class="homeSplit">
+        <div class="calligraph reveal">
+          <div class="storyRibbon">OLD STREET NOTE</div>
+          <h3>南屯老街，不只是「看景點」</h3>
+          <p>它更像是仍在呼吸的生活場景：老店還在營業，市場還有晨間採買，廟埕仍有人停留、說話、祈願。這個網站想保留的，不只是一張地圖，而是一條帶你慢慢走進地方的文化路線。</p>
+          <div class="keywordCloud"><span>地方信仰</span><span>老街風景</span><span>百年糕餅</span><span>職人技藝</span></div>
+        </div>
+        <div class="photoStrip reveal">
+          <div class="photoMain">
+            <img src="images/home-street.jpg" alt="南屯老街意象照片">
+            <div class="photoTag">南屯老街｜地方風景</div>
+          </div>
+          <div style="display:grid;gap:18px">
+            <div class="photoMini"><img src="images/home-lane.jpg" alt="南屯老街街景照片" style="object-position:center 20%"><div class="photoTag">老街巷弄</div></div>
+            <div class="photoMini"><img src="images/home-life.jpg" alt="南屯老街文化照片" style="object-position:center 82%"><div class="photoTag">人文氛圍</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="features reveal">
+        <a class="tile" href="#explore"><div class="big">街</div><h3>老街導覽</h3><p>沿著真實街巷尋找文化據點，搭配地圖、照片與代表詞閱讀。</p></a>
+        <a class="tile" href="#stories"><div class="big">憶</div><h3>店家故事</h3><p>一間老店，一段地方記憶；用更有雜誌感的方式收藏故事。</p></a>
+        <a class="tile" href="#passport"><div class="big">印</div><h3>文化護照</h3><p>以手工墨印感的戳章，為每次探索留下痕跡。</p></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="explore">
+    <div class="banner"><div class="eyebrow">02 / WALKING MAP</div><h2>老街導覽</h2><p>循著街巷，尋找南屯的文化足跡。</p></div>
+    <div class="wrap">
+      <div class="galleryIntro reveal">
+        <div>
+          <div class="eyebrow">OLD STREET GALLERY</div>
+          <h3>街景、巷弄與地方氛圍</h3>
+          <p>先從畫面感受南屯老街：紅磚街屋、廟埕周邊、市場日常與街角店家，共同構成這條老街的生活紋理。</p>
+          <div class="galleryNote">照片由企劃團隊自行提供，請確認拍攝地點與使用授權。</div>
+        </div>
+        <div class="keywordCloud"><span>紅磚街屋</span><span>廟埕文化</span><span>市場日常</span><span>職人老店</span></div>
+      </div>
+      <div class="galleryBoard reveal">
+        <div class="galleryMain">
+          <img src="images/guide-street.jpg" alt="南屯老街導覽圖片">
+          <div class="photoTag">老街印象｜由景入街</div>
+        </div>
+        <div class="galleryStack">
+          <div class="shot"><img src="images/guide-lane.jpg" alt="南屯老街細部照片" style="object-position:left center"><div class="photoTag">巷弄視角</div></div>
+          <div class="shot"><img src="images/guide-life.jpg" alt="南屯老街生活照片" style="object-position:right center"><div class="photoTag">生活紋理</div></div>
+        </div>
+      </div>
+      <div class="filters" id="filters"></div>
+      <div class="layout reveal">
+        <div class="mapPanel">
+          <div class="mapDetailRibbon">MAP · CULTURE WALK</div>
+          <div class="map">
+            <div class="mapbar"><span id="maptitle"></span><a id="maplink" target="_blank" rel="noopener">開啟 Google Maps ↗</a></div>
+            <iframe id="mapframe" title="真實地圖" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+        </div>
+        <div class="cards" id="cards"></div>
+      </div>
+      <div id="detail" class="detail reveal"></div>
+      <p class="note">地圖依真實地址查詢，需連網；不代表已核准活動動線。</p>
+    </div>
+  </section>
+
+  <section class="page" id="stories">
+    <div class="banner"><div class="eyebrow">03 / LOCAL STORIES</div><h2>店家與地方故事</h2><p>老店、信仰、街屋，都是南屯的生活史。</p></div>
+    <div class="wrap">
+      <div class="storygrid" id="storygrid"></div>
+      <div class="detail reveal" id="storydetail"></div>
+      <p class="note">所列店家為文化探索候選對象，非已確認合作店家。</p>
+    </div>
+  </section>
+
+  <section class="page" id="passport">
+    <div class="banner"><div class="eyebrow">04 / STAMP PASSPORT</div><h2>南屯文化護照</h2><p>每一枚墨印，都是一段走過的記憶。</p></div>
+    <div class="wrap">
+      <div class="passportIntro reveal">
+        <div class="progress"><b id="count"></b><div class="track"><i id="bar"></i></div></div>
+        <div class="actions"><button class="secondary" id="reset">重置探索紀錄</button><a class="primary" href="#stories">繼續探索 ↗</a></div>
+      </div>
+      <div class="passport" id="stamps"></div>
+      <p class="note">集章為手動探索紀錄，並非 GPS 到訪驗證。</p>
+    </div>
+  </section>
+
+  <section class="page" id="sources">
+    <div class="banner"><div class="eyebrow">05 / ABOUT</div><h2>關於屐憶南屯</h2></div>
+    <div class="wrap reveal">
+      <h3>文化傳承 × 商圈復興</h3>
+      <p>這是一個學生企劃展示原型，試著將南屯老街導覽、店家故事卡與文化護照整合成一個更有品牌感的文化網站。故事內容依公開資料整理改寫，營業狀態及活動合作仍需另行確認。</p>
+      <h3>參考資料</h3>
+      <div class="sources" id="sourceslist"></div>
+    </div>
+  </section>
+</main>
+<footer>屐憶南屯・踩出新生　｜　地方文化探索企劃　｜　<a href="#sources">資料來源 ↗</a></footer>
+
+<script>
+// 圖片設定：將自己的照片放進 images 資料夾，可修改下列檔名。
+const shopImages=['images/wanhe.jpg','images/lin.jpg','images/seeds.jpg','images/iron.jpg','images/triangle.jpg','images/market.jpg','images/malue.jpg'];
+const oldstreetImage='images/hero.jpg';
+const data=[
+['萬和宮','信仰','萬和路一段51號','廟','街坊的信仰中心','清代居民共同籌建的媽祖廟，於1726年建成。廟宇的木雕、石柱與地方信仰，記錄南屯聚落的發展。','觀察廟宇屋脊或木雕，找出一項傳統工藝。',['媽祖信仰','木雕工藝','廟埕文化','地方記憶'],'https://www.tchac.taichung.gov.tw/building?pid=3&uid=33', oldstreetImage, '香火、庇佑、聚落核心'],
+['林金生香','美食','萬和路一段59號','餅','百年糕餅的香氣','1866年創立，早期以製麵起家，後來發展麵龜與糕餅，近年將南屯特色麻芛融入產品。','認識一種麻芛糕餅，想想地方作物如何變成伴手禮。',['百年老店','糕餅香氣','麻芛入味','伴手禮'],'https://www.1866.com.tw/pages/wish-lin', oldstreetImage, '百年、麵龜、麻芛、糕餅'],
+['全成種苗行','職人','南屯路二段549號','苗','從農村到城市的種子','種苗行見證街區的農業背景，所在街屋也是1932年興建的南屯三角街歷史建築的一部分。','觀察店面或辨認一種種苗，不妨礙店家營業。',['種苗文化','農業記憶','街屋歷史','職人風景'],'https://www.tchac.taichung.gov.tw/historybuilding?pid=24&uid=34', oldstreetImage, '種子、農業、培育、街屋'],
+['慶隆犁頭店','職人','南屯路二段529號','鐵','犁頭店的打鐵記憶','南屯區公所曾記錄蔡家於1945年遷來此地，傳承打鐵技術。傳統農具製作與犁頭店地名密切相關。','了解犁頭的用途，思考農業機械化如何改變傳統產業。',['打鐵技藝','犁頭店由來','農具文化','職人傳承'],'https://www.nantun.taichung.gov.tw/982147/982192/982255/982263/1087423', oldstreetImage, '打鐵、犁頭、火花、手作'],
+['三角街人文茶館','美食','南屯路二段551號','茶','轉角的紅磚街屋','此地址為南屯三角街歷史建築的一部分，建於1932年，保留西式裝飾立面與紅磚街屋特色。茶館為歷史資料所載店名，現況須確認。','從公共街道觀察街屋的拱窗與立面。',['紅磚街屋','歷史立面','轉角風景','人文氣息'],'https://www.tchac.taichung.gov.tw/historybuilding?pid=24&uid=34', oldstreetImage, '紅磚、轉角、街屋、拱窗'],
+['南屯公有零售市場','美食','南屯路二段593號','市','日常生活的味道','市場位於老街核心，是居民採買與飲食的重要場所，承接街區昔日農產及生活用品交易的功能。','找出一種傳統市場食材或小吃，記錄它的特色。',['市場日常','在地採買','生活氣息','老街核心'],'https://www.economic.taichung.gov.tw/47910/post', oldstreetImage, '市場、採買、庶民、日常'],
+['南屯麻芛文化館','文化','萬和路一段51號（萬和文化大樓，請依館方指引）','葉','一片葉子的地方故事','麻芛是南屯具代表性的地方作物，文化館介紹麻芛與在地飲食文化的關係。','認識麻芛與地方飲食的連結，參觀前確認開放資訊。',['麻芛文化','地方作物','飲食記憶','文化展示'],'https://www.taichung.travel/zh-tw/attractions/intro/497', oldstreetImage, '麻芛、在地、作物、飲食']
+].map((a,i)=>({id:i,name:a[0],cat:a[1],address:a[2],icon:a[3],title:a[4],story:a[5],task:a[6],keywords:a[7],source:a[8],image:shopImages[i],signature:a[10]}));
+
+document.addEventListener('error',e=>{if(e.target.tagName==='IMG'){e.target.classList.add('missing');e.target.alt='待放入圖片：'+e.target.getAttribute('src')}},true);
+const $=s=>document.querySelector(s);
+let selected=0,filter='全部',visited=[];
+try{visited=JSON.parse(localStorage.getItem('nantun-stamps')||'[]');if(!Array.isArray(visited))visited=[];visited=[...new Set(visited.filter(i=>data[i]))]}catch(e){}
+const query=d=>encodeURIComponent('台灣台中市南屯區'+d.address.replace(/（.*）/,'')+' '+d.name);
+function save(){try{localStorage.setItem('nantun-stamps',JSON.stringify(visited))}catch(e){}}
+function toggle(i){visited=visited.includes(i)?visited.filter(x=>x!==i):[...visited,i];save();render()}
+let stampSerial=0;
+function stamp(d,done){let id='s'+d.id+'-'+(++stampSerial),c=done?'#302c27':'#b7a68a';return `<svg viewBox="0 0 180 180" role="img" aria-label="${done?'已集章':'尚未集章'}"><defs><path id="${id}top" d="M 28,90 A 62,62 0 0,1 152,90"/><path id="${id}bottom" d="M 25,90 A 65,65 0 0,0 155,90"/><filter id="${id}rough" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".075" numOctaves="3" seed="${d.id+3}" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="2.7" xChannelSelector="R" yChannelSelector="G"/></filter><mask id="${id}mask"><rect width="180" height="180" fill="white"/>${Array.from({length:68},(_,i)=>`<ellipse cx="${(i*47+d.id*11)%180}" cy="${(i*71+13)%180}" rx="${.4+i%4*.35}" ry="${.5+i%3*.6}" fill="black"/>`).join('')}</mask></defs><g stroke="${c}" fill="none" ${done?`filter="url(#${id}rough)" mask="url(#${id}mask)"`:'opacity=".65"'}><circle cx="90" cy="90" r="81" stroke-width="4" stroke-dasharray="140 4 100 7 90 3 157 8"/><circle cx="90" cy="90" r="54" stroke-width="2" stroke-dasharray="75 5 50 7 100 5 92 5"/></g><g fill="${c}" text-anchor="middle" font-family="serif" font-weight="bold" ${done?`filter="url(#${id}rough)" mask="url(#${id}mask)"`:''}><text font-size="13" letter-spacing="2"><textPath href="#${id}top" startOffset="50%">HANDMADE · 南屯</textPath></text><text font-size="14" letter-spacing="1"><textPath href="#${id}bottom" startOffset="50%">${d.name}</textPath></text><text x="90" y="107" font-size="48">${done?d.icon:'＋'}</text><text x="90" y="64" font-size="10">${done?'FOR YOU':'待探索'}</text></g></svg>`}
+function detail(d){
+  return `<div class="infoPanel"><div class="eyebrow">STORY / 0${d.id+1}</div><div class="titleRow"><div><h3>${d.name}</h3><b>${d.title}</b></div><div class="stampTag">代表詞｜${d.signature}</div></div><div class="keywordCloud">${d.keywords.map(k=>`<span>${k}</span>`).join('')}</div><p>${d.story}</p><small>臺中市南屯區${d.address}</small><div class="actions"><a class="secondary" href="${d.source}" target="_blank" rel="noopener">資料來源 ↗</a><a class="secondary" href="https://www.google.com/maps/dir/?api=1&destination=${query(d)}&travelmode=walking" target="_blank" rel="noopener">步行導航 ↗</a></div></div><div class="visualSide"><div class="detailPhoto"><img src="${d.image}" alt="${d.name}相關照片"><div class="detailCaption">${d.name}｜${d.cat}</div></div><div class="task"><div class="eyebrow">EXPLORATION MISSION</div><h3>探索任務</h3><p>${d.task}</p><button class="primary" data-collect="${d.id}">${visited.includes(d.id)?'取消集章':'完成任務・收集印章'}</button> <a href="#passport">查看護照 ↗</a></div><div class="stampBurst" aria-hidden="true">${stamp(d,true)}</div></div>`
+}
+function choose(i){selected=i;let d=data[i];$('#maptitle').textContent=d.name;$('#mapframe').src='https://maps.google.com/maps?q='+query(d)+'&z=17&output=embed';$('#maplink').href='https://www.google.com/maps/search/?api=1&query='+query(d);render()}
+function render(){
+  let d=data[selected];
+  $('#filters').innerHTML=['全部','信仰','職人','美食','文化'].map(c=>`<button class="${filter===c?'active':''}" data-cat="${c}">${c}</button>`).join('');
+  $('#cards').innerHTML=data.filter(x=>filter==='全部'||x.cat===filter).map(x=>`<button class="card ${x.id===selected?'selected':''}" data-map="${x.id}"><div class="art">${x.icon}</div><div><small>0${x.id+1} / ${x.cat} ${visited.includes(x.id)?'・已集章':''}</small><h3>${x.name}</h3><small>${x.address}</small><div class="keywords">${x.keywords.slice(0,3).map(k=>`<span>${k}</span>`).join('')}</div></div></button>`).join('');
+  $('#detail').innerHTML=detail(d);
+  $('#storydetail').innerHTML=detail(d);
+  $('#storygrid').innerHTML=data.map(x=>`<article class="storycard reveal"><div class="storyTop"><img src="${x.image}" alt="${x.name}圖片"><div class="floatingSeal">${x.icon}<br>印記</div></div><div class="storyBody"><div class="storyBadge">0${x.id+1} / ${x.cat}</div><h3>${x.name}</h3><b>${x.title}</b><div class="storyKeywords">${x.keywords.map(k=>`<span>${k}</span>`).join('')}</div><p>${x.story}</p><button class="secondary" data-story="${x.id}">探索故事與任務 ↗</button></div></article>`).join('');
+  $('#count').textContent=`探索進度 ${visited.length} / ${data.length}`;
+  $('#bar').style.width=visited.length/data.length*100+'%';
+  $('#stamps').innerHTML=data.map(x=>`<div class="stampcell ${visited.includes(x.id)?'done':''}">${stamp(x,visited.includes(x.id))}<p>${x.name}</p><small>${x.signature}</small><br><a href="#stories" data-jump="${x.id}">${visited.includes(x.id)?'已收藏・閱讀故事':'前往探索 ↗'}</a></div>`).join('');
+  // refresh reveal targets inside injected content
+  observeReveal();
+}
+
+document.addEventListener('click',e=>{
+  let b=e.target.closest('[data-cat],[data-map],[data-story],[data-collect],[data-jump]');
+  if(!b)return;
+  if(b.hasAttribute('data-cat')){filter=b.dataset.cat;render()}
+  else if(b.hasAttribute('data-map'))choose(+b.dataset.map);
+  else if(b.hasAttribute('data-collect')){
+    const id=+b.dataset.collect;
+    if(visited.includes(id)) toggle(id);
+    else playCollectAnimation(b,id);
+  }
+  else{choose(+(b.dataset.story??b.dataset.jump));if(b.hasAttribute('data-story'))$('#storydetail').scrollIntoView({behavior:'smooth'})}
+});
+function playCollectAnimation(btn,id){
+  const box=btn.closest('.visualSide');
+  const burst=box?box.querySelector('.stampBurst'):null;
+  if(!burst){visited=[...new Set([...visited,id])];save();render();return}
+  btn.disabled=true;
+  burst.innerHTML=stamp(data[id],true);
+  burst.classList.remove('show');
+  void burst.offsetWidth;
+  burst.classList.add('show');
+  setTimeout(()=>{visited=[...new Set([...visited,id])];save();render();},820);
+}
+$('#reset').onclick=()=>{if(confirm('確定清除所有探索印章？')){visited=[];save();render()}};
+$('#sourceslist').innerHTML=data.map(d=>`<a href="${d.source}" target="_blank" rel="noopener">${d.name} ↗</a>`).join('');
+function route(){let name=location.hash.slice(1)||'home';if(!document.getElementById(name)?.classList.contains('page'))name='home';document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===name));document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+name));window.scrollTo(0,0);observeReveal()}
+window.addEventListener('hashchange',route);
+const menuButton=$('.menuToggle');
+function closeMenu(){ $('header').classList.remove('menu-open');menuButton.setAttribute('aria-expanded','false'); }
+menuButton.addEventListener('click',()=>{const open=$('header').classList.toggle('menu-open');menuButton.setAttribute('aria-expanded',String(open));});
+$('#mainNav').addEventListener('click',e=>{if(e.target.closest('a'))closeMenu()});
+window.addEventListener('resize',()=>{if(innerWidth>680)closeMenu()});
+
+
+let io;
+function observeReveal(){
+  const els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){els.forEach(el=>el.classList.add('visible'));return}
+  if(io) io.disconnect();
+  io=new IntersectionObserver((entries)=>entries.forEach(entry=>{if(entry.isIntersecting) entry.target.classList.add('visible')}),{threshold:.12});
+  els.forEach(el=>io.observe(el));
+}
+choose(0);route();
+document.querySelectorAll("img").forEach(img=>{if(img.complete&&!img.naturalWidth){img.classList.add("missing");img.alt="待放入圖片："+img.getAttribute("src")}});
+</script>
+</body>
+</html>

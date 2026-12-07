@@ -1,0 +1,19 @@
+屐憶南屯 V4 自訂圖片版
+解壓縮後，使用 VS Code 編輯 index.html，或直接以 Chrome 開啟。
+將照片放入 images 資料夾，依下列檔名命名（或修改 HTML 內路徑）：
+hero.jpg 首頁封面
+home-street.jpg 首頁主圖
+home-lane.jpg 首頁巷弄
+home-life.jpg 首頁生活
+guide-street.jpg 導覽主圖
+guide-lane.jpg 導覽巷弄
+guide-life.jpg 導覽生活
+wanhe.jpg 萬和宮
+lin.jpg 林金生香
+seeds.jpg 全成種苗行
+iron.jpg 慶隆犁頭店
+triangle.jpg 三角街
+market.jpg 南屯市場
+malue.jpg 麻芛文化館
+店家圖片在 JavaScript 的 shopImages 陣列統一設定，故事頁和導覽詳情共用該店照片。
+圖片未提供，需自行放入；地圖仍需連網。
